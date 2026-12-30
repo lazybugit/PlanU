@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAFAFA" />
+  <meta name="description" content="Plan one important goal with an editable 9×9 Mandalart grid and 64 actionable steps." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mandalart" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <title>Mandalart — 9×9 Goal Architecture</title>
+  <style>
+    :root { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #18181b; background: #fafafa; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; -webkit-tap-highlight-color:transparent; }
+    button,input,textarea { font:inherit; }
+    button { cursor:pointer; }
+    .hidden { display:none!important; }
+    .bg-zinc-50{background:#fafafa}.bg-white{background:#fff}.bg-indigo-600{background:#4f46e5}.bg-indigo-50{background:#eef2ff}.bg-zinc-100{background:#f4f4f5}.bg-zinc-200{background:#e4e4e7}.bg-emerald-50{background:#ecfdf5}.bg-red-50{background:#fef2f2}.bg-red-600{background:#dc2626}
+    .text-white{color:#fff}.text-zinc-900{color:#18181b}.text-zinc-800{color:#27272a}.text-zinc-700{color:#3f3f46}.text-zinc-600{color:#52525b}.text-zinc-500{color:#71717a}.text-zinc-400{color:#a1a1aa}.text-indigo-600{color:#4f46e5}.text-indigo-700{color:#4338ca}.text-indigo-900{color:#312e81}.text-indigo-950{color:#1e1b4b}.text-emerald-700{color:#047857}.text-red-600{color:#dc2626}
+    .border{border:1px solid #e4e4e7}.border-zinc-100{border-color:#f4f4f5}.border-zinc-200{border-color:#e4e4e7}.border-zinc-300{border-color:#d4d4d8}.border-indigo-100{border-color:#e0e7ff}.border-indigo-200{border-color:#c7d2fe}.border-emerald-200{border-color:#a7f3d0}
+    .rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}
+    .shadow-sm{box-shadow:0 1px 2px #0000000d,0 1px 3px #0000000d}.shadow-md{box-shadow:0 4px 8px #00000012}.shadow-xl{box-shadow:0 15px 35px #0002}
+    .font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.06em}.tracking-widest{letter-spacing:.12em}
+    .text-xs{font-size:12px}.text-sm{font-size:14px}.text-base{font-size:16px}.text-lg{font-size:18px}.text-\\[10px\\]{font-size:10px}.text-\\[11px\\]{font-size:11px}
+    .leading-none{line-height:1}.leading-snug{line-height:1.35}.leading-tight{line-height:1.25}.text-center{text-align:center}.text-left{text-align:left}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.break-words{overflow-wrap:anywhere}
+    .flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-start{align-items:flex-start}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-end{justify-content:flex-end}.flex-1{flex:1}.shrink-0{flex-shrink:0}.w-full{width:100%}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.mx-auto{margin-left:auto;margin-right:auto}.aspect-square{aspect-ratio:1}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.relative{position:relative}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0}.top-0{top:0}.z-30{z-index:30}.z-50{z-index:50}.pointer-events-none{pointer-events:none}
+    .gap-1{gap:.25rem}.gap-1\\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.p-1{padding:.25rem}.p-1\\.5{padding:.375rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pl-2\\.5{padding-left:.625rem}.pt-1{padding-top:.25rem}.pt-3{padding-top:.75rem}.pb-2{padding-bottom:.5rem}.mt-0\\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mb-1{margin-bottom:.25rem}.mb-3{margin-bottom:.75rem}.ml-auto{margin-left:auto}
+    .h-2{height:.5rem}.h-full{height:100%}.w-2\\.5{width:.625rem}.h-2\\.5{height:.625rem}.w-9{width:2.25rem}.h-9{height:2.25rem}.w-10{width:2.5rem}.h-10{height:2.5rem}.w-5{width:1.25rem}.h-5{height:1.25rem}.w-4{width:1rem}.h-4{height:1rem}.w-3\\.5{width:.875rem}.h-3\\.5{height:.875rem}.w-6{width:1.5rem}.h-6{height:1.5rem}
+    .border-b{border-bottom:1px solid #e4e4e7}.border-t{border-top:1px solid #e4e4e7}.border-l{border-left:1px solid #e4e4e7}
+    .transition{transition:all .18s ease}.transition-all{transition:all .2s ease}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.opacity-0{opacity:0}.opacity-100{opacity:1}.opacity-60{opacity:.6}.opacity-80{opacity:.8}.translate-y-2{transform:translateY(.5rem)}.translate-y-0{transform:translateY(0)}
+    .bg-white\\/90{background:#ffffffe8}.backdrop-blur-md{backdrop-filter:blur(12px)}.bg-zinc-900\\/40{background:#18181b66}.backdrop-blur-xs{backdrop-filter:blur(2px)}.ring-2{box-shadow:0 0 0 2px #818cf8}.cursor-pointer{cursor:pointer}.resize-none{resize:none}.whitespace-nowrap{white-space:nowrap}.tabular-nums{font-variant-numeric:tabular-nums}
+    button:hover{filter:brightness(.98)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
+    .page{width:100%;max-width:1152px;margin:0 auto;padding:16px 12px;display:flex;flex-direction:column;gap:20px;flex:1}
+    header{position:sticky;top:0;z-index:30;background:#fffffff0;backdrop-filter:blur(14px);border-bottom:1px solid #e4e4e7}
+    .header-inner{max-width:1152px;margin:auto;padding:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+    .progress-wrap{display:flex;align-items:center;gap:12px;order:3;width:100%}.progress-track{flex:1;background:#f4f4f5;height:8px;border-radius:999px;overflow:hidden;border:1px solid #e4e4e7}.progress-fill{height:100%;background:#4f46e5;border-radius:999px;transition:width .3s}
+    .utility{display:flex;align-items:center;gap:6px;order:2}
+    .btn{border:1px solid #e4e4e7;background:white;color:#3f3f46;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+    .btn-primary{background:#4f46e5;color:#fff;border-color:#4f46e5}.btn-danger{color:#dc2626}.btn:disabled{opacity:.55;cursor:not-allowed}
+    .formbar{display:flex;align-items:center;gap:8px;background:#fff;padding:6px;border-radius:16px;border:1px solid #e4e4e7;box-shadow:0 1px 2px #0000000d;flex:1;min-width:0}
+    .formbar input{flex:1;min-width:0;border:0;padding:9px 8px;font-size:14px;outline:0;background:transparent}
+    .view-toggle{display:inline-flex;background:#e4e4e780;padding:4px;border-radius:16px;border:1px solid #e4e4e7;align-self:flex-start}
+    .view-toggle .btn{border:0;background:transparent}.view-toggle .active{background:#fff;box-shadow:0 1px 2px #0002}
+    .workspace-top{display:flex;flex-direction:column;gap:12px}
+    #focusView{display:flex;flex-direction:column;gap:20px;align-items:start}
+    .focus-main{width:100%;display:flex;flex-direction:column;gap:12px}
+    .focus-context{background:white;padding:12px 16px;border-radius:16px;border:1px solid #e4e4e7;box-shadow:0 1px 2px #0000000d;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+    #focusGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;aspect-ratio:1;width:100%;max-width:672px;margin:auto}
+    #focusGrid>div{min-width:0;min-height:0}
+    .cell{border-radius:16px;padding:9px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid #e4e4e7;background:#fff;min-width:0}
+    .cell.core{background:#4f46e5;color:#fff;border-color:#4f46e5;align-items:center;justify-content:center;text-align:center}
+    .cell.core-pillar{background:#fff;border-color:#e0e7ff}
+    .cell.pillar-center{background:#eef2ff;border:2px solid #c7d2fe;align-items:center;justify-content:center;text-align:center}
+    .cell.done{background:#ecfdf5;border-color:#a7f3d0}
+    .cell button{border:0;background:transparent;color:#4f46e5;font-size:11px;font-weight:700}
+    .mini-map{width:100%;background:#fff;padding:16px;border-radius:16px;border:1px solid #e4e4e7}
+    #miniMapGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;aspect-ratio:1;max-width:260px;margin:auto}
+    #miniMapGrid button{border:1px solid #e4e4e7;background:#fafafa;border-radius:12px;padding:6px;font-size:10px}
+    #miniMapGrid button.active{background:#4f46e5;color:white;border-color:#4f46e5}
+    #miniMapGrid button.core-map{background:#eef2ff;color:#4338ca;border-color:#c7d2fe}
+    #overviewGrid{display:grid;grid-template-columns:repeat(3,minmax(190px,1fr));gap:8px;min-width:610px}
+    .overview-block{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:6px;border-radius:14px;border:1px solid #e4e4e7;background:#fff;cursor:pointer}
+    .overview-cell{aspect-ratio:1;border-radius:7px;padding:3px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-size:9px;line-height:1.2;overflow-wrap:anywhere}
+    .overview-cell.core{background:#4f46e5;color:white;font-weight:700}.overview-cell.pillar{background:#eef2ff;color:#312e81;font-weight:700}.overview-cell.done{background:#ecfdf5;color:#047857;text-decoration:line-through}.overview-cell.action{background:#f4f4f5;color:#52525b}
+    .modal{position:fixed;inset:0;z-index:50;background:#18181b66;backdrop-filter:blur(3px);padding:16px;display:flex;align-items:center;justify-content:center}
+    .modal-card{width:100%;max-width:448px;background:white;border-radius:18px;overflow:hidden;box-shadow:0 15px 35px #0002}
+    .modal-head,.modal-foot{padding:14px 20px;border-bottom:1px solid #f4f4f5;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .modal-body{padding:20px}.modal-foot{border-top:1px solid #f4f4f5;border-bottom:0;background:#fafafa;justify-content:flex-end}
+    textarea{width:100%;border:1px solid #d4d4d8;border-radius:12px;padding:12px;font-size:14px;resize:vertical}
+    #toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,10px);opacity:0;z-index:60;pointer-events:none;background:#18181b;color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;transition:.2s;white-space:nowrap}
+    #toast.show{opacity:1;transform:translate(-50%,0)}
+    .hint{font-size:11px;color:#71717a;line-height:1.5}
+    @media(min-width:640px){.header-inner{padding:12px 24px}.page{padding:24px}.progress-wrap{order:2;width:auto;max-width:320px;flex:1;margin:0 16px}.utility{order:3}.header-title{font-size:18px}.workspace-top{flex-direction:row;align-items:center;justify-content:space-between}.view-toggle{align-self:auto}}
+    @media(min-width:900px){#focusView{flex-direction:row;gap:24px}.focus-main{flex:1}.mini-map{width:288px;flex-shrink:0}.page{gap:22px}}
+    @media(max-width:420px){.header-inner{gap:8px}.utility .btn{padding:7px}.formbar .sparkle{display:none}.view-toggle .btn{padding:8px 9px;font-size:11px}.cell{padding:6px;border-radius:12px}.cell p{font-size:11px!important}.mini-map{padding:12px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">9×9</div>
+      <div><div class="font-bold tracking-tight">Mandalart</div><div class="text-xs text-zinc-500">Harada Method · 9×9 Goal Grid</div></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-track"><div id="progressBar" class="progress-fill" style="width:0%"></div></div><span id="progressText" class="text-xs font-semibold text-zinc-600 whitespace-nowrap">0 / 64</span></div>
+    <div class="utility">
+      <button id="btnLoadSample" class="btn">Sample</button>
+      <button id="btnCopySummary" class="btn">Copy</button>
+      <button id="btnReset" class="btn btn-danger">Reset</button>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <section class="workspace-top">
+    <form id="aiForm" class="formbar">
+      <input id="aiGoalInput" type="text" placeholder="Enter your Core Goal…" autocomplete="off" aria-label="Core goal" />
+      <button id="btnGenerateAll" type="submit" class="btn btn-primary"><span id="aiBtnText">Create plan</span></button>
+    </form>
+    <div class="view-toggle">
+      <button id="btnViewFocus" class="btn">Focus 3×3</button>
+      <button id="btnViewOverview" class="btn">Overview 9×9</button>
+    </div>
+  </section>
+  <section id="focusView">
+    <div class="focus-main">
+      <div class="focus-context">
+        <div class="flex items-center gap-2"><span id="focusBadge" class="btn btn-primary">Core ★</span><h2 id="focusTitle" class="text-sm font-semibold">Core Goal &amp; 8 Pillars</h2></div>
+        <div class="flex items-center gap-2">
+          <button id="btnGeneratePillar" class="btn hidden">Fill 8 actions</button>
+          <button id="btnBackToCore" class="btn hidden">★ Core</button>
+        </div>
+      </div>
+      <div id="focusGrid"></div>
+    </div>
+    <aside class="mini-map">
+      <div class="flex items-center justify-between mb-3"><strong class="text-xs uppercase tracking-wider text-zinc-500">Board navigator</strong><span class="text-xs text-zinc-400">Tap to jump</span></div>
+      <div id="miniMapGrid"></div>
+      <div class="hint mt-3">Center holds your core goal and 8 pillars. Each outer block holds 8 action tasks.</div>
+    </aside>
+  </section>
+  <section id="overviewView" class="hidden flex-col gap-3">
+    <div class="flex items-center justify-between text-xs text-zinc-500"><span>Tap any block to zoom in and edit.</span><strong class="text-indigo-600">9×9 overview</strong></div>
+    <div class="overflow-x-auto"><div id="overviewGrid"></div></div>
+  </section>
+</main>
+<div id="editModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head"><div><div id="editModalBadge" class="text-xs font-bold text-indigo-600">Edit</div><h3 id="editModalTitle" class="font-semibold mt-1">Update text</h3></div><button id="btnCloseEditModal" class="btn">✕</button></div>
+    <div class="modal-body"><textarea id="editModalTextarea" rows="3" placeholder="Type goal, pillar, or action…"></textarea><p id="editModalHint" class="hint mt-2"></p></div>
+    <div class="modal-foot"><button id="btnCancelEdit" class="btn">Cancel</button><button id="btnSaveEdit" class="btn btn-primary">Save changes</button></div>
+  </div>
+</div>
+<div id="resetModal" class="modal hidden">
+  <div class="modal-card" style="max-width:380px">
+    <div class="modal-body"><h3 class="font-bold">Clear entire board?</h3><p class="hint mt-2">This erases the core goal, 8 pillars and 64 actions. This cannot be undone.</p></div>
+    <div class="modal-foot"><button id="btnCancelReset" class="btn">Cancel</button><button id="btnConfirmReset" class="btn" style="background:#dc2626;color:white">Reset board</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+const PILLAR_BLOCK_IDS=[0,1,2,3,5,6,7,8], ACTION_CELL_INDICES=[0,1,2,3,5,6,7,8];
+const BLOCK_META=[{id:0,label:'Pillar 1',short:'P1',pos:'Top Left'},{id:1,label:'Pillar 2',short:'P2',pos:'Top Center'},{id:2,label:'Pillar 3',short:'P3',pos:'Top Right'},{id:3,label:'Pillar 4',short:'P4',pos:'Middle Left'},{id:4,label:'Core Goal',short:'★',pos:'Center'},{id:5,label:'Pillar 5',short:'P5',pos:'Middle Right'},{id:6,label:'Pillar 6',short:'P6',pos:'Bottom Left'},{id:7,label:'Pillar 7',short:'P7',pos:'Bottom Center'},{id:8,label:'Pillar 8',short:'P8',pos:'Bottom Right'}];
+const STORAGE_KEY='mandalart_ai_board_v1';
+const PILLAR_TEMPLATES=[
+ {title:'Skills & Learning',actions:['Identify the key skills to develop','Choose one trusted learning resource','Schedule two focused practice sessions','Study one useful example each week','Apply one new skill in practice','Ask someone experienced for feedback','Record lessons and useful discoveries','Review progress and adjust the plan']},
+ {title:'Planning & Research',actions:['Define what success will look like','Break the goal into clear milestones','Choose the first achievable milestone','List the resources you will need','Set a realistic weekly schedule','Identify likely obstacles in advance','Choose a way to measure progress','Review priorities at the end of each week']},
+ {title:'Daily Practice',actions:['Choose one important task each day','Start with a small ten-minute step','Protect time for focused work','Remove one common distraction','Finish and record one concrete action','Prepare tomorrow’s first task','Keep a simple daily progress log','Celebrate consistency rather than perfection']},
+ {title:'Health & Energy',actions:['Set a consistent sleep routine','Take short movement breaks regularly','Plan meals that support steady energy','Make time for recovery and rest','Keep water nearby during focused work','Notice what improves your concentration','Avoid overloading your weekly schedule','Review your energy and adjust accordingly']},
+ {title:'Resources & Tools',actions:['List the tools required to begin','Use what you already have available','Compare options before spending money','Set up a simple working environment','Organize notes and important materials','Create reusable checklists or templates','Keep essential resources easy to access','Review tools and remove unnecessary complexity']},
+ {title:'People & Support',actions:['Identify people who can support you','Speak with someone experienced in this area','Find a relevant community or group','Share your goal with an accountability partner','Ask for specific constructive feedback','Offer help and build useful relationships','Schedule regular progress conversations','Thank people who contribute their support']},
+ {title:'Execution & Delivery',actions:['Define the smallest useful first result','Create a simple version to test','Set a clear completion date','Work through tasks in priority order','Check quality against your success criteria','Collect feedback from a real person','Improve the result using what you learn','Complete and share the finished outcome']},
+ {title:'Review & Improvement',actions:['Record one measurable result each week','Compare progress with your milestones','Identify what is working well','Name the biggest current obstacle','Choose one improvement to test','Update actions that are no longer relevant','Recognize completed milestones','Set the next week’s priorities']}
+];
+function createEmptyBoard(){const pillars={};PILLAR_BLOCK_IDS.forEach(id=>pillars[id]={title:'',actions:Array.from({length:8},()=>({text:'',done:false}))});return{coreGoal:'',pillars};}
+function createSampleBoard(){const titles=['Brand & Niche','Product & Sourcing','Online Storefront','Visuals & Content','Marketing & Launch','Operations & Shipping','Finance & Legal','Community & Growth'];const actions=[
+['Define target audience & style','Pick memorable brand name','Design minimalist logo & palette','Write brand story & mission','Register domain & social handles','Create brand voice guidelines','Design custom woven neck labels','Build moodboard for first drop'],
+['Sketch 5 core capsule pieces','Source sustainable fabric suppliers','Order 3 manufacturer samples','Test wash & fit durability','Finalize size chart measurements','Negotiate low MOQ pricing','Design eco-friendly mailers','Approve final pre-production run'],
+['Set up an online storefront','Customize mobile-first theme','Configure payment options','Write clear product descriptions','Add an interactive size guide','Set up shipping rates & zones','Publish return & privacy policies','Test the full checkout flow'],
+['Plan lookbook photoshoot concept','Book models & photographer','Shoot clear product photos','Film short-form styling videos','Edit product and campaign images','Create behind-the-scenes content','Build an unboxing shot list','Optimize images for fast loading'],
+['Build a pre-launch waitlist page','Prepare a welcome email','Gift pieces to selected creators','Run a launch countdown','Plan a focused launch campaign','Host a live product reveal','Create an early-bird offer','Pitch relevant blogs and press'],
+['Organize inventory shelving','Choose a shipping label process','Set up SKU tracking','Create thank-you insert cards','Establish a packing workflow','Prepare order tracking messages','Create a simple returns process','Track stock reorder points'],
+['Register the business as required','Open a dedicated business account','Calculate target profit margins','Set an initial launch budget','Check relevant tax obligations','Set up a bookkeeping sheet','Reserve funds for tax payments','Review unit economics monthly'],
+['Reply to customer messages','Collect customer reviews','Create a simple loyalty offer','Send a post-purchase survey','Feature customer photos with consent','Analyze best-selling products','Plan the next product release','Partner with a complementary brand']
+];const board=createEmptyBoard();board.coreGoal='Launch My Online Clothing Shop';PILLAR_BLOCK_IDS.forEach((id,i)=>{board.pillars[id].title=titles[i];board.pillars[id].actions=actions[i].map((text,j)=>({text,done:false}));});return board;}
+function loadBoard(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const b=JSON.parse(raw);if(b&&typeof b.coreGoal==='string'&&b.pillars&&PILLAR_BLOCK_IDS.every(id=>b.pillars[id]&&Array.isArray(b.pillars[id].actions)&&b.pillars[id].actions.length===8))return b;}}catch(e){}return createSampleBoard();}
+let board=loadBoard(),currentView=window.innerWidth<768?'focus':'overview',activeBlockId=4,editTarget=null,toastTimer=null;
+const $=id=>document.getElementById(id);
+const progressBar=$('progressBar'),progressText=$('progressText'),focusView=$('focusView'),overviewView=$('overviewView'),focusGrid=$('focusGrid'),miniMapGrid=$('miniMapGrid'),overviewGrid=$('overviewGrid');
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function saveBoard(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(board));}catch(e){showToast('Could not save on this device.');}}
+function showToast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2300);}
+function getDone(){return PILLAR_BLOCK_IDS.reduce((n,id)=>n+board.pillars[id].actions.filter(a=>a.done).length,0);}
+function renderProgress(){const n=getDone();progressBar.style.width=(n/64*100)+'%';progressText.textContent=`${n} / 64`;}
+function renderAll(){saveBoard();renderProgress();$('btnViewFocus').classList.toggle('active',currentView==='focus');$('btnViewOverview').classList.toggle('active',currentView==='overview');focusView.classList.toggle('hidden',currentView!=='focus');overviewView.classList.toggle('hidden',currentView!=='overview');if(currentView==='focus'){renderFocus();renderMiniMap();}else renderOverview();}
+function renderFocus(){const core=activeBlockId===4,meta=BLOCK_META[activeBlockId];$('focusBadge').textContent=core?'Core ★':`${meta.short} · ${board.pillars[activeBlockId].actions.filter(a=>a.done).length}/8`;$('focusTitle').textContent=core?(board.coreGoal||'Set your Core Goal & 8 Pillars'):(board.pillars[activeBlockId].title||meta.label+' (Untitled)');$('btnBackToCore').classList.toggle('hidden',core);$('btnGeneratePillar').classList.toggle('hidden',core);$('btnGeneratePillar').textContent='Fill 8 actions locally';focusGrid.innerHTML='';
+for(let i=0;i<9;i++){const el=document.createElement('div');if(core){if(i===4){el.className='cell core';el.innerHTML=`<span class="text-xs font-bold uppercase">Core Goal ★</span><p class="font-bold text-sm mt-2">${board.coreGoal?escapeHtml(board.coreGoal):'Tap to set goal'}</p>`;el.onclick=()=>openEdit({type:'core'});}else{const p=board.pillars[i];el.className='cell core-pillar';el.innerHTML=`<div class="flex justify-between text-xs text-indigo-600"><b>${BLOCK_META[i].short}</b><button data-open="${i}">Open →</button></div><p class="text-sm font-semibold text-center my-auto">${p.title?escapeHtml(p.title):'Add pillar…'}</p><span class="hint">${p.actions.filter(a=>a.done).length}/8 done</span>`;el.querySelector('p').onclick=()=>openEdit({type:'pillar',blockId:i});el.querySelector('button').onclick=e=>{e.stopPropagation();activeBlockId=i;renderAll();};}}
+else{const p=board.pillars[activeBlockId];if(i===4){el.className='cell pillar-center';el.innerHTML=`<span class="text-xs text-indigo-600 font-bold">${meta.label}</span><p class="font-bold text-sm mt-2">${p.title?escapeHtml(p.title):'Tap to name pillar'}</p>`;el.onclick=()=>openEdit({type:'pillar',blockId:activeBlockId});}else{const ai=ACTION_CELL_INDICES.indexOf(i),a=p.actions[ai];el.className='cell'+(a.done?' done':'');el.innerHTML=`<div class="flex justify-between items-center"><span class="hint">#${ai+1}</span><button class="btn" style="padding:3px 7px">${a.done?'✓':'○'}</button></div><p class="text-xs font-medium text-center my-auto ${a.done?'text-zinc-400':''}">${a.text?escapeHtml(a.text):'Add action…'}</p>`;el.querySelector('button').onclick=e=>{e.stopPropagation();a.done=!a.done;renderAll();};el.querySelector('p').onclick=()=>openEdit({type:'action',blockId:activeBlockId,actionIdx:ai});}}focusGrid.appendChild(el);}}
+function renderMiniMap(){miniMapGrid.innerHTML='';BLOCK_META.forEach(m=>{const b=document.createElement('button');b.className=(m.id===activeBlockId?'active ':'')+(m.id===4?'core-map':'');b.innerHTML=`<b>${m.short}</b><br>${m.id===4?'Core':board.pillars[m.id].actions.filter(a=>a.done).length+'/8'}`;b.onclick=()=>{activeBlockId=m.id;renderAll();};miniMapGrid.appendChild(b);});}
+function renderOverview(){overviewGrid.innerHTML='';for(let id=0;id<9;id++){const core=id===4,wrap=document.createElement('div');wrap.className='overview-block';wrap.onclick=()=>{activeBlockId=id;currentView='focus';renderAll();};for(let i=0;i<9;i++){const cell=document.createElement('div');cell.className='overview-cell';let t='';if(core){if(i===4){t=board.coreGoal||'Core Goal';cell.classList.add('core');}else{t=board.pillars[i].title||BLOCK_META[i].short;cell.classList.add('pillar');}}else if(i===4){t=board.pillars[id].title||BLOCK_META[id].short;cell.classList.add('pillar');}else{const a=board.pillars[id].actions[ACTION_CELL_INDICES.indexOf(i)];t=a.text;if(a.done)cell.classList.add('done');else cell.classList.add('action');}cell.textContent=t;wrap.appendChild(cell);}overviewGrid.appendChild(wrap);}}
+function openEdit(t){editTarget=t;const badge=$('editModalBadge'),title=$('editModalTitle'),input=$('editModalTextarea');if(t.type==='core'){badge.textContent='Core Block · Center';title.textContent='Edit Core Goal';input.value=board.coreGoal;$('editModalHint').textContent='Your main overarching objective.';}else if(t.type==='pillar'){badge.textContent=BLOCK_META[t.blockId].label;title.textContent='Edit Pillar Title';input.value=board.pillars[t.blockId].title;$('editModalHint').textContent='This title syncs across the 9×9 grid.';}else{badge.textContent=BLOCK_META[t.blockId].label+' · Action '+(t.actionIdx+1);title.textContent='Edit Action Task';input.value=board.pillars[t.blockId].actions[t.actionIdx].text;$('editModalHint').textContent='Make the action concrete, specific and measurable.';}$('editModal').classList.remove('hidden');setTimeout(()=>{input.focus();input.select();},30);}
+function closeEdit(){$('editModal').classList.add('hidden');editTarget=null;}
+function saveEdit(){if(!editTarget)return;const v=$('editModalTextarea').value.trim(),t=editTarget;if(t.type==='core')board.coreGoal=v;else if(t.type==='pillar')board.pillars[t.blockId].title=v;else board.pillars[t.blockId].actions[t.actionIdx].text=v;closeEdit();renderAll();}
+function makeLocalPlan(goal){const b=createEmptyBoard();b.coreGoal=goal;PILLAR_BLOCK_IDS.forEach((id,i)=>{const template=PILLAR_TEMPLATES[i];b.pillars[id].title=template.title;b.pillars[id].actions=template.actions.map(text=>({text,done:false}));});return b;}
+function makeLocalPillarActions(pillarTitle){const generic=['Define a clear outcome for this area','Choose one measurable milestone','Break the milestone into small tasks','Schedule focused time this week','Identify resources needed to proceed','Remove the biggest current obstacle','Ask for useful feedback','Review results and adjust next steps'];return generic.map((x,i)=>({text:`${x} (${pillarTitle})`,done:false}));}
+$('aiForm').addEventListener('submit',e=>{e.preventDefault();const goal=$('aiGoalInput').value.trim()||board.coreGoal.trim();if(!goal){showToast('Enter a core goal first.');$('aiGoalInput').focus();return;}board=makeLocalPlan(goal);$('aiGoalInput').value='';activeBlockId=4;currentView='focus';renderAll();showToast('Your editable 64-action starter plan is ready.');});
+$('btnGeneratePillar').addEventListener('click',()=>{if(activeBlockId===4)return;const title=board.pillars[activeBlockId].title.trim();if(!title){showToast('Name this pillar first.');openEdit({type:'pillar',blockId:activeBlockId});return;}board.pillars[activeBlockId].actions=makeLocalPillarActions(title);renderAll();showToast('8 starter actions added. Customize them for your goal.');});
+$('btnViewFocus').onclick=()=>{currentView='focus';renderAll();};$('btnViewOverview').onclick=()=>{currentView='overview';renderAll();};$('btnBackToCore').onclick=()=>{activeBlockId=4;renderAll();};
+$('btnLoadSample').onclick=()=>{board=createSampleBoard();renderAll();showToast('Sample board loaded.');};
+$('btnCopySummary').onclick=async()=>{let md=`# Mandalart: ${board.coreGoal||'Untitled Goal'}\\n\\nProgress: ${getDone()}/64 completed\\n\\n`;PILLAR_BLOCK_IDS.forEach((id,i)=>{const p=board.pillars[id];md+=`## ${i+1}. ${p.title||'Pillar '+(i+1)}\\n`;p.actions.forEach(a=>md+=`- [${a.done?'x':' '}] ${a.text||'(empty)'}\\n`);md+='\\n';});try{await navigator.clipboard.writeText(md);showToast('Markdown summary copied.');}catch(e){const ta=document.createElement('textarea');ta.value=md;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();showToast('Markdown summary copied.');}};
+$('btnReset').onclick=()=>$('resetModal').classList.remove('hidden');$('btnCancelReset').onclick=()=>$('resetModal').classList.add('hidden');$('btnConfirmReset').onclick=()=>{board=createEmptyBoard();activeBlockId=4;$('resetModal').classList.add('hidden');renderAll();showToast('Board cleared.');};
+$('btnCloseEditModal').onclick=closeEdit;$('btnCancelEdit').onclick=closeEdit;$('btnSaveEdit').onclick=saveEdit;$('editModalTextarea').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();saveEdit();}if(e.key==='Escape')closeEdit();});$('editModal').addEventListener('click',e=>{if(e.target===$('editModal'))closeEdit();});$('resetModal').addEventListener('click',e=>{if(e.target===$('resetModal'))$('resetModal').classList.add('hidden');});
+renderAll();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
